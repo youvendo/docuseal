@@ -1,1 +1,5 @@
 <%= render 'shared/powered_by', with_counter: local_assigns[:with_counter], link_path: local_assigns[:link_path] %>
+<%# youvendo: link to the modified source code (AGPL-3.0 section 13). See YOUVENDO.md. %>
+<div class="text-center px-2 mt-1">
+  <a href="https://github.com/youvendo/docuseal" class="underline" target="_blank" rel="noopener"><%= I18n.locale.to_s.start_with?('de') ? 'Quellcode' : 'Source code' %></a>
+</div>
