@@ -11,11 +11,16 @@ Neue DocuSeal-Versionen übernimmt man wie unten unter „Taking over a new Docu
 
 ## Versions
 
-| Image | Based on | Branch / tag here |
+| Tag here | Based on | Image (private) |
 | --- | --- | --- |
-| `ghcr.io/youvendo/docuseal:3.4.1-yv1` | DocuSeal `3.4.1` | branch `youvendo`, tag `3.4.1-yv1` |
+| `3.4.1-yv1` | DocuSeal `3.4.1` | `ghcr.io/youvendo/performance-hub-docuseal:3.4.1-yv1` |
 
 `-yvN` counts our builds on top of one DocuSeal version. Tags are fixed: a changed build gets the next number.
+
+The source is public here. The image is built and kept private by youvendo's Performance Hub
+(workflow `DocuSeal-Image` there), from the tag of the same name in this repository; our server
+pulls it when the hub is deployed. Up to tag `3.4.1-yv1` this repository also had its own build
+workflow (`.github/workflows/youvendo-image.yml`); it was removed on 5 Dec 2026.
 
 ## What is changed
 
@@ -25,7 +30,6 @@ Neue DocuSeal-Versionen übernimmt man wie unten unter „Taking over a new Docu
 | `app/views/submit_form/_docuseal_logo.html.erb` | The youvendo logo at the top of the signing page instead of the DocuSeal mark and name. |
 | `app/views/shared/_logo.html.erb` | The youvendo sign instead of the DocuSeal mark wherever DocuSeal shows its mark (admin header, upload screen, start form). The word "DocuSeal" next to it in the admin header stays. |
 | `app/views/shared/_attribution.html.erb` | A small "Quellcode" / "Source code" link to this repository under the attribution line (AGPL-3.0 section 13). The attribution line itself is unchanged. |
-| `.github/workflows/youvendo-image.yml` | Builds the image with DocuSeal's own `Dockerfile` (linux/amd64) and pushes it to `ghcr.io/youvendo/docuseal:<tag>`. |
 | `YOUVENDO.md` | This file. |
 
 Both logos are PNG images embedded as `data:` URIs in the templates, so the pages load nothing new
@@ -48,7 +52,7 @@ Our changes are under the same licence.
 
 - The upstream workflow "Build Docker Images" (`.github/workflows/docker.yml`) is disabled in this fork,
   because it pushes to Docker Hub and also matches our `-yvN` tags. "CI" (lint and tests) stays on.
-- The package `ghcr.io/youvendo/docuseal` is public.
+- No package is published from this repository (see "Versions").
 
 ## Taking over a new DocuSeal version
 
@@ -63,7 +67,7 @@ Example for DocuSeal `3.5.0`. Run in a clone of this repository.
    git merge --no-ff 3.5.0 -m "Merge DocuSeal 3.5.0"
    ```
 
-2. Conflicts can only come from the five files in the table above. Keep upstream's version of everything
+2. Conflicts can only come from the files in the table above. Keep upstream's version of everything
    and put our small change back on top. If upstream renamed or moved one of the files, find the new place
    (`grep -rn "shared/logo\|docuseal_logo\|shared/attribution" app/views`) and move the change there.
 
@@ -86,7 +90,7 @@ Example for DocuSeal `3.5.0`. Run in a clone of this repository.
    in a phone-sized window. The youvendo logo is at the top, "Powered by DocuSeal" and "Quellcode" are
    under the document. Afterwards `git checkout -- .version` (the file is committed empty; only the image build fills it).
 
-5. Push the branch and the tag. The tag starts the image build:
+5. Push the branch and the tag:
 
    ```sh
    git push origin youvendo
@@ -94,8 +98,7 @@ Example for DocuSeal `3.5.0`. Run in a clone of this repository.
    git push origin 3.5.0-yv1
    ```
 
-   The run "youvendo image" in the Actions tab ends with the line for `compose.yml`
-   (`image: ghcr.io/youvendo/docuseal:3.5.0-yv1@sha256:...`).
-
-6. Update the image line in `compose.yml` of the Performance Hub through a pull request there
-   (DEVELOPER-GUIDE 3.14, step 10) and add a row to the table under "Versions" above.
+6. In the Performance Hub, open a pull request that changes the DocuSeal image in `compose.yml` to
+   `ghcr.io/youvendo/performance-hub-docuseal:3.5.0-yv1` (without digest). The push starts the workflow
+   `DocuSeal-Image` there, which builds the image from the tag and ends with the line for `compose.yml`
+   including the digest (DEVELOPER-GUIDE 3.14, step 10). Add a row to the table under "Versions" above.
