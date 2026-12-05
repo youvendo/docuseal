@@ -84,7 +84,7 @@ Example for DocuSeal `3.5.0`. Run in a clone of this repository.
 
    Open http://localhost:3001, create a user, upload a PDF as a template, create a signing link and open it
    in a phone-sized window. The youvendo logo is at the top, "Powered by DocuSeal" and "Quellcode" are
-   under the document. Remove `.version` afterwards (it is not committed).
+   under the document. Afterwards `git checkout -- .version` (the file is committed empty; only the image build fills it).
 
 5. Push the branch and the tag. The tag starts the image build:
 
