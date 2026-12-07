@@ -5,6 +5,10 @@ module Docuseal
   PRODUCT_EMAIL_URL = ENV.fetch('PRODUCT_EMAIL_URL', PRODUCT_URL)
   NEWSLETTER_URL = "#{PRODUCT_URL}/newsletters".freeze
   PRODUCT_NAME = 'DocuSeal'
+  # youvendo: name of the program in our interface (titles, header, start page, e-mails to the team).
+  # PRODUCT_NAME stays "DocuSeal" because the attribution uses it. See YOUVENDO.md.
+  APP_NAME = ENV.fetch('APP_NAME', 'youvendo Legal')
+  SOURCE_URL = 'https://github.com/youvendo/docuseal'
   DEFAULT_APP_URL = ENV.fetch('APP_URL', 'http://localhost:3000')
   GITHUB_URL = 'https://github.com/docusealco/docuseal'
   DISCORD_URL = 'https://discord.gg/qygYCDGck9'
@@ -118,6 +122,10 @@ module Docuseal
 
   def product_name
     PRODUCT_NAME
+  end
+
+  def app_name
+    APP_NAME
   end
 
   def refresh_default_url_options!

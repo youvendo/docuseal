@@ -190,18 +190,7 @@
           </button>
         </form>
       </div>
-      <div
-        v-if="isStripe && !stripeConnected"
-        class="px-1 pb-1.5"
-        @click.stop
-      >
-        <a
-          class="block link text-center text-xs"
-          href="https://www.docuseal.com/blog/accept-payments-and-request-signatures-with-ease"
-          target="_blank"
-          data-turbo="false"
-        >{{ t('learn_more') }}</a>
-      </div>
+      <!-- youvendo: no "Learn more" link to the DocuSeal blog. See YOUVENDO.md. -->
       <li
         v-if="withFormula || !nativePlatform"
         class="field-settings-formula mb-1"
